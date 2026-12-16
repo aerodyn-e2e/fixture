@@ -1,0 +1,4 @@
+workloads:
+  app:
+    dockerfile: Dockerfile
+    manifests: [package.json]
