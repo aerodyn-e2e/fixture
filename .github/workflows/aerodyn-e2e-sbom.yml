@@ -1,0 +1,25 @@
+name: aerodyn-e2e-sbom
+on:
+  push:
+    branches: ['e2e/sbom-*']
+permissions: {}
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Build the fixture image
+        run: docker build -t aerodyn-e2e-fixture:ci .
+      - uses: kodou/aerodyn-action@d494f4bc20d751ac12ce474fc465daf2b23cbad9  # v0.1.1
+        with:
+          mode: sbom
+          version: 0.1.1
+          image: aerodyn-e2e-fixture:ci
+          repo-id: ${{ vars.AERODYN_REPO_ID }}
+          api-url: ${{ vars.AERODYN_API_URL }}
+          workload: app
