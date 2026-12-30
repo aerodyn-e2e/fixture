@@ -2,5 +2,7 @@
   "name": "aerodyn-e2e-fixture",
   "version": "1.0.0",
   "private": true,
-  "dependencies": {}
+  "dependencies": {
+    "ms": "2.1.3"
+  }
 }
